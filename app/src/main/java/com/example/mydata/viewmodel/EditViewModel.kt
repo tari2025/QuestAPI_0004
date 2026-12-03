@@ -15,5 +15,6 @@ class EditVieModel(saveStateHandle: saveStateHandle,
 
 fun updateUistate(detailSiswa:DetailSiswa) {
     uiStateSiswa =
-        detailSiswa
+        detailSiswa = detailSiswa,
+    isEntryValid = validasiInput(uiState=detailSiswa))
 }
