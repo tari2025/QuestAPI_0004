@@ -26,3 +26,12 @@ interface ServiceApiSiswa {
 
 
     // UPDATE: Mengubah data siswa
+    @PUT(value = "editTM.php/{id}")
+    suspend fun editSatuSiswa(
+        @Query(value = "id") id: Int,
+        @Body dataSiswa: DataSiswa
+    ): retrofit2.Response<DataSiswa> // bagian kanan terpotong di layar, kemungkinan Response<DataSiswa> atau Response<Void>
+
+    @DELETE(value = "deleteTM.php/{id}")
+    suspend fun hapusSatuSiswa(@Query(value = "id") id: Int): retrofit2.Response<Void>
+}
