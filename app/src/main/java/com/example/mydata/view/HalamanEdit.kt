@@ -1,4 +1,3 @@
-
 package com.example.mydata.view
 
 import android.widget.Toast
