@@ -1,3 +1,4 @@
+
 package com.example.mydata.uicontroller.route
 
 import androidx.compose.runtime.Composable
@@ -11,7 +12,7 @@ import androidx.navigation.navArgument
 import com.example.mydata.view.HalamanEntryScreen
 import com.example.mydata.view.HalamanHomeScreen
 import com.example.mydata.view.DetailSiswaScreen
-import com.example.mydata.view.EditSiswaScreen
+import com.example.mydata.view.EditsiswaScreen
 
 @Composable
 fun DataSiswaApp(
@@ -29,6 +30,20 @@ fun HostNavigasi(
     navController: NavHostController,
     modifier: Modifier = Modifier
 ) {
+
+    // Kembali ke Home dan membuat ulang halaman
+    fun kembaliKeHome() {
+        navController.navigate(DestinasiHome.route) {
+            popUpTo(DestinasiHome.route) {
+                inclusive = true
+                saveState = false
+            }
+
+            launchSingleTop = true
+            restoreState = false
+        }
+    }
+
     NavHost(
         navController = navController,
         startDestination = DestinasiHome.route,
@@ -41,9 +56,9 @@ fun HostNavigasi(
                 navigateToItemEntry = {
                     navController.navigate(DestinasiEntry.route)
                 },
-                navigateToItemDetail = {
+                navigateToItemDetail = { idSiswa ->
                     navController.navigate(
-                        "${DestinasiDetail.route}/$it"
+                        "${DestinasiDetail.route}/$idSiswa"
                     )
                 }
             )
@@ -53,12 +68,12 @@ fun HostNavigasi(
         composable(DestinasiEntry.route) {
             HalamanEntryScreen(
                 navigateBack = {
-                    navController.popBackStack()
+                    kembaliKeHome()
                 }
             )
         }
 
-        // HALAMAN DETAIL
+        // HALAMAN DETAIL DAN DELETE
         composable(
             route = DestinasiDetail.routeWithArgs,
             arguments = listOf(
@@ -68,18 +83,18 @@ fun HostNavigasi(
             )
         ) {
             DetailSiswaScreen(
-                navigateBack = {
-                    navController.popBackStack()
-                },
-                navigateToEditItem = {
+                navigateToEditItem = { idSiswa ->
                     navController.navigate(
-                        "${DestinasiEdit.route}/$it"
+                        "${DestinasiEdit.route}/$idSiswa"
                     )
+                },
+                navigateBack = {
+                    kembaliKeHome()
                 }
             )
         }
 
-        // HALAMAN EDIT
+        // HALAMAN EDIT DATA
         composable(
             route = DestinasiEdit.routeWithArgs,
             arguments = listOf(
@@ -88,9 +103,12 @@ fun HostNavigasi(
                 }
             )
         ) {
-            EditSiswaScreen(
-                navigateBack = {
-                    navController.popBackStack()
+            EditsiswaScreen(
+                navigasiBack = {
+                    kembaliKeHome()
+                },
+                onNavigasiUp = {
+                    navController.navigateUp()
                 }
             )
         }
