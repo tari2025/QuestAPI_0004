@@ -8,30 +8,36 @@ import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.PUT
-import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface ServiceApiSiswa {
 
+    // READ: Menampilkan semua data siswa
+    @GET("bacaTeman.php")
+    suspend fun getSiswa(): List<DataSiswa>
 
     // CREATE: Menambahkan data siswa
-    @POST(value"insertTM.php")
+    @POST("insertTM.php")
     suspend fun postSiswa(
-        @Body dataSiswa: DataSiswa):retrofit2.Response<Void>
-    // READ: Menampilkan semua data siswa
-    @GET(value"bacaTeman.php/{id}")
-    suspend fun getStatusSiswa(@Query(value="id") id int): DataSiswa
+        @Body dataSiswa: DataSiswa
+    ): Response<Void>
 
-
-
+    // READ: Menampilkan data siswa berdasarkan ID
+    @GET("bacaTeman.php")
+    suspend fun getStatusSiswa(
+        @Query("id") id: Int
+    ): DataSiswa
 
     // UPDATE: Mengubah data siswa
-    @PUT(value = "editTM.php/{id}")
+    @PUT("editTM.php")
     suspend fun editSatuSiswa(
-        @Query(value = "id") id: Int,
+        @Query("id") id: Int,
         @Body dataSiswa: DataSiswa
-    ): retrofit2.Response<DataSiswa> // bagian kanan terpotong di layar, kemungkinan Response<DataSiswa> atau Response<Void>
+    ): Response<DataSiswa>
 
-    @DELETE(value = "deleteTM.php/{id}")
-    suspend fun hapusSatuSiswa(@Query(value = "id") id: Int): retrofit2.Response<Void>
+    // DELETE: Menghapus data siswa
+    @DELETE("deleteTM.php")
+    suspend fun hapusSatuSiswa(
+        @Query("id") id: Int
+    ): Response<Void>
 }
