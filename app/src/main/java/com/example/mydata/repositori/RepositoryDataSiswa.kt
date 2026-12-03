@@ -44,7 +44,7 @@ class JaringanRepositoryDataSiswa(
     override suspend fun getSatuSiswa(
         id: Int
     ): DataSiswa =
-        serviceApiSiswa.getStatusSiswa(id)
+        serviceApiSiswa.getSatuSiswa(id)
 
     // UPDATE
     override suspend fun editSatuSiswa(

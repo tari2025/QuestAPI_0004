@@ -1,6 +1,5 @@
 package com.example.mydata.viewmodel
 
-
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.CreationExtras
@@ -19,13 +18,17 @@ object PenyediaViewModel {
         initializer {
             EntryViewModel(aplikasiDataSiswa().container.repositoryDataSiswa)
         }
-        initializer { DetailVieModel(
-            savedStateHandle=this.createSavedStateHandle(),
-            aplikasiSDataSiswa().container.repositoryDataSiswa)}
-        initializer {EditViewModel(
-            savedStateHandle=this.createSavedStateHandle()
-            aplikasiSDataSiswa().container.repositoryDataSiswa)}
-
-        )
+        initializer {
+            DetailViewModel(
+                savedStateHandle = this.createSavedStateHandle(),
+                repositoryDataSiswa = aplikasiDataSiswa().container.repositoryDataSiswa
+            )
+        }
+        initializer {
+            EditViewModel(
+                savedStateHandle = this.createSavedStateHandle(),
+                repositoryDataSiswa = aplikasiDataSiswa().container.repositoryDataSiswa
+            )
+        }
     }
 }

@@ -1,6 +1,5 @@
 package com.example.mydata.viewmodel
 
-
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -64,4 +63,9 @@ fun DataSiswa.toDetailSiswa(): DetailSiswa = DetailSiswa(
     nama = nama,
     alamat = alamat,
     telpon = telpon
+)
+
+fun DataSiswa.toUiStateSiswa(isEntryValid: Boolean = false): UIStateSiswa = UIStateSiswa(
+    detailSiswa = this.toDetailSiswa(),
+    isEntryValid = isEntryValid
 )

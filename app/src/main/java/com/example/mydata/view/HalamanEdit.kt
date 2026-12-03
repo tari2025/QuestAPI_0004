@@ -1,37 +1,49 @@
 package com.example.mydata.view
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.mydata.viewmodel.EditVieModel
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.mydata.uicontroller.route.DestinasiEdit
+import com.example.mydata.viewmodel.EditViewModel
 import com.example.mydata.viewmodel.PenyediaViewModel
+import kotlinx.coroutines.launch
 
-@Optin(markerdClalss=exprementalMaterial3Ai:class)
-        @Composable
-        fun EditsiswaScreen(
-            navigasiBack:() -> unit,
-            on NavigasiUp:() -> unit,
-            modifier:Modifier=modifier,
-            viewModel: EditVieModel=videmodel(viewModelFactory { PenyediaViewModel.Factory)
-
-        ){
-
-                    Scoffold(
-                        topBar}
-            SiswaTopAppbar(
-                tittle = stringResource(id=DestinasiEdit.tittleRes),
-                canNavigateBcak = true,
-                navigateUp = onNavigateUp
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun EditsiswaScreen(
+    navigasiBack: () -> Unit,
+    onNavigasiUp: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: EditViewModel = viewModel(factory = PenyediaViewModel.Factory)
+) {
+    Scaffold(
+        topBar = {
+            SiswaTopAppBar(
+                title = stringResource(id = DestinasiEdit.titleRes),
+                canNavigateBack = true,
+                navigateUp = onNavigasiUp
             )
-            )
-                },
-                    modifier = modifier
-                    ) { innerPadding ->
-                        val coroutineScope = rememberCoroutineScope()
-                        EntrySiswaBody(
-                            uiStateSiswa = viewModel.uiStateSsiswa,
-                            onSiswaValueChange = viewModel::updateUistate,
-                            on saveClick={
+        },
+        modifier = modifier
+    ) { innerPadding ->
 
-                            }
-                    modifier = modifier.padding(paddingValues=innePadding)
-                        )
+        val coroutineScope = rememberCoroutineScope()
+
+        EntrySiswaBody(
+            uiStateSiswa = viewModel.uiStateSiswa,
+            onSiswaValueChange = viewModel::updateUiState,
+            onSaveClick = {
+                coroutineScope.launch {
+                    viewModel.editStatusSiswa()
+                    navigasiBack()
+                }
+            },
+            modifier = modifier.padding(paddingValues = innerPadding)
+        )
+    }
+}
