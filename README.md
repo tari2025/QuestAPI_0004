@@ -19,6 +19,20 @@ foto dilocalhost
 <br/>
 <img width="800" height="152" alt="{39B05F39-53F5-4BFD-8978-A64498430730}" src="https://github.com/user-attachments/assets/954fd7a7-8e65-4b2e-9501-3618f792c825" />
 
+
+<br/>
+
+foto edit siswa
+
+<br/>
+<img width="257" height="502" alt="{6B5C3D3E-CFB8-4A5F-A952-2A4F59D90803}" src="https://github.com/user-attachments/assets/195b1920-b2e3-4877-b111-ee9ca3895c1b" />
+
+<br/>
+hasil edit
+
+<br/>
+<img width="251" height="484" alt="{9AE18B7A-2D5C-4AE7-BFE0-2C0BA3D6E38B}" src="https://github.com/user-attachments/assets/1e963e8d-59d4-4b44-be0b-4b39e48de611" />
+
 <br/>
 foto hapus siswa
 
