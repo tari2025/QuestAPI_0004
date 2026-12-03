@@ -28,5 +28,10 @@ import com.example.mydata.viewmodel.PenyediaViewModel
                     ) { innerPadding ->
                         val coroutineScope = rememberCoroutineScope()
                         EntrySiswaBody(
+                            uiStateSiswa = viewModel.uiStateSsiswa,
+                            onSiswaValueChange = viewModel::updateUistate,
+                            on saveClick={
 
+                            }
+                    modifier = modifier.padding(paddingValues=innePadding)
                         )
