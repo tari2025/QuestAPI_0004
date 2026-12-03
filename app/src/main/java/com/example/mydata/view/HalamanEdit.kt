@@ -13,15 +13,20 @@ import com.example.mydata.viewmodel.PenyediaViewModel
             modifier:Modifier=modifier,
             viewModel: EditVieModel=videmodel(viewModelFactory { PenyediaViewModel.Factory)
 
-        ){ ={
+        ){
+
+                    Scoffold(
+                        topBar}
             SiswaTopAppbar(
                 tittle = stringResource(id=DestinasiEdit.tittleRes),
                 canNavigateBcak = true,
                 navigateUp = onNavigateUp
             )
             )
-                }
-            Scoffold(
-                topBar
-            )
-                }
+                },
+                    modifier = modifier
+                    ) { innerPadding ->
+                        val coroutineScope = rememberCoroutineScope()
+                        EntrySiswaBody(
+
+                        )
