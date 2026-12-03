@@ -1,3 +1,4 @@
+
 package com.example.mydata.repositori
 
 import android.app.Application
@@ -12,7 +13,8 @@ interface ContainerApp {
 }
 
 class DefaultContainerApp : ContainerApp {
-    private val baseUrl = "http://localhost/UMYTI/"
+
+    private val baseUrl = "http://10.0.2.2/UMYTI/"
 
     private val retrofit: Retrofit = Retrofit.Builder()
         .baseUrl(baseUrl)
@@ -35,7 +37,9 @@ class DefaultContainerApp : ContainerApp {
 }
 
 class AplikasiDataSiswa : Application() {
+
     lateinit var container: ContainerApp
+
     override fun onCreate() {
         super.onCreate()
         this.container = DefaultContainerApp()

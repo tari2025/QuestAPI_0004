@@ -1,3 +1,4 @@
+
 package com.example.mydata.apiservice
 
 import com.example.mydata.modeldata.DataSiswa
@@ -11,7 +12,7 @@ import retrofit2.http.Query
 
 interface ServiceApiSiswa {
 
-    @GET("index.php")
+    @GET("bacaTeman.php")
     suspend fun getSiswa(): List<DataSiswa>
 
     @POST("insertTM.php")

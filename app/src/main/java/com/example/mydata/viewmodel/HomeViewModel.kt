@@ -1,6 +1,7 @@
+
 package com.example.mydata.viewmodel
 
-
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -8,17 +9,24 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.mydata.modeldata.DataSiswa
 import com.example.mydata.repositori.RepositoryDataSiswa
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
 
 sealed interface StatusUiSiswa {
-    data class Success(val siswa: List<DataSiswa> = listOf()) : StatusUiSiswa
+    data class Success(
+        val siswa: List<DataSiswa> = listOf()
+    ) : StatusUiSiswa
+
     object Error : StatusUiSiswa
     object Loading : StatusUiSiswa
 }
 
-class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : ViewModel() {
+class HomeViewModel(
+    private val repositoryDataSiswa: RepositoryDataSiswa
+) : ViewModel() {
+
     var listSiswa: StatusUiSiswa by mutableStateOf(StatusUiSiswa.Loading)
         private set
 
@@ -29,15 +37,30 @@ class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : View
     fun loadSiswa() {
         viewModelScope.launch {
             listSiswa = StatusUiSiswa.Loading
+
             listSiswa = try {
-                StatusUiSiswa.Success(repositoryDataSiswa.getDataSiswa())
+                val data = repositoryDataSiswa.getDataSiswa()
+
+                Log.d("API_SISWA", "Berhasil mengambil ${data.size} data")
+
+                StatusUiSiswa.Success(data)
+
+            } catch (e: CancellationException) {
+                throw e
+
             } catch (e: IOException) {
+                Log.e("API_SISWA", "Error koneksi: ${e.message}", e)
                 StatusUiSiswa.Error
+
             } catch (e: HttpException) {
+                Log.e("API_SISWA", "Error HTTP: ${e.code()}", e)
                 StatusUiSiswa.Error
+
             } catch (e: Exception) {
+                Log.e("API_SISWA", "Error lainnya: ${e.message}", e)
                 StatusUiSiswa.Error
             }
         }
     }
 }
+
